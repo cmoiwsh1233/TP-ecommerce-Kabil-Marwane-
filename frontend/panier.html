@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon panier - Orinoco</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- menu en haut de toutes les pages -->
+    <header>
+        <a href="index.html" class="logo">Orinoco</a>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="panier.html">Panier (<span id="nb-panier">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Mon panier</h1>
+
+        <section id="contenu-panier"></section>
+        <p id="total" class="total"></p>
+
+        <div id="bloc-commande">
+            <button id="vider" class="bouton bouton-petit">Vider le panier</button>
+
+            <!-- formulaire de commande, verifié en js avant l'envoi (validation.js) -->
+            <form id="formulaire" novalidate>
+                <h2>Coordonnées :</h2>
+
+                <div class="champ">
+                    <label for="lastName">Nom :</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                    <span class="erreur" id="erreur-lastName"></span>
+                </div>
+
+                <div class="champ">
+                    <label for="firstName">Prenom :</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                    <span class="erreur" id="erreur-firstName"></span>
+                </div>
+
+                <div class="champ">
+                    <label for="email">Mail :</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="erreur" id="erreur-email"></span>
+                </div>
+
+                <div class="champ">
+                    <label for="address">Adresse :</label>
+                    <textarea id="address" name="address" rows="2" required></textarea>
+                    <span class="erreur" id="erreur-address"></span>
+                </div>
+
+                <div class="champ">
+                    <label for="city">Ville :</label>
+                    <input type="text" id="city" name="city" required>
+                    <span class="erreur" id="erreur-city"></span>
+                </div>
+
+                <button type="submit" id="valider" class="bouton">Valider la commande</button>
+                <button type="reset" class="bouton bouton-petit">Effacer</button>
+                <p id="message-formulaire"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Orinoco - ours en peluche faits main - TP API 2026</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/fonctions.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/panier.js"></script>
+</body>
+</html>
